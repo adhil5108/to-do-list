@@ -8,7 +8,7 @@ let [task,setTask]=useState([])
 
 const task1=()=>{
     if(text.trim()===""){return;}
-    setTask(t=>[text,...t])
+    setTask(t=>[...t,text])
     setText("")
 }
  
@@ -23,7 +23,8 @@ setTask(utask);
  return (
     <div id='main'>
         <div id='btn'> 
-        <input type="text" value={text} placeholder='add a task' onChange={input1}/>
+        <input type="text" value={text} placeholder='add a task' onChange={input1} 
+        onKeyDown={(e)=>{if(e.key==="Enter"){task1()}}}/>
         <button id='button' onClick={task1}>add task</button>
         </div>
 
